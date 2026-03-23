@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>POSAS 3.0 傷疤評估量表（患者量表 通用版本）</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 20px;
+      line-height: 1.5;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    fieldset {
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      padding: 15px;
+    }
+    legend {
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin: 4px 0;
+    }
+    .question-block {
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #ddd;
+    }
+    .options-row label {
+      display: inline-block;
+      margin-right: 10px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>POSAS 3.0 患者量表（通用版本）</h1>
+
+  <form id="posasForm">
+
+    <fieldset>
+      <legend>基本資料</legend>
+
+      <label>
+        疤痕所在位置（請輸入）：
+        <input type="text" name="scar_location" style="width:100%;">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>整體滿意度</legend>
+      <p>0 你對疤痕外觀和觸感的滿意程度如何？</p>
+      <div class="options-row">
+        <label><input type="radio" name="q0" value="0"> 非常不滿意</label>
+        <label><input type="radio" name="q0" value="1"> 有點不滿意</label>
+        <label><input type="radio" name="q0" value="2"> 中立</label>
+        <label><input type="radio" name="q0" value="3"> 比較滿意</label>
+        <label><input type="radio" name="q0" value="4"> 非常滿意</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>目前疤痕外觀與觸感</legend>
+
+      <div class="question-block">
+        <p>1 與你的正常皮膚相比，您的疤痕顏色有多大差異？</p>
+        <div class="options-row">
+          <label><input type="radio" name="q1" value="0"> 沒有</label>
+          <label><input type="radio" name="q1" value="1"> 有點</label>
+          <label><input type="radio" name="q1" value="2"> 一般</label>
+          <label><input type="radio" name="q1" value="3"> 非常</label>
+          <label><input type="radio" name="q1" value="4"> 極其</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <p>2 與你的正常皮膚相比，疤痕的光澤度如何？</p>
+        <div class="options-row">
+          <label><input type="radio" name="q2" value="0"> 沒有</label>
+          <label><input type="radio" name="q2" value="1"> 有點</label>
+          <label><input type="radio" name="q2" value="2"> 一般</label>
+          <label><input type="radio" name="q2" value="3"> 非常</label>
+          <label><input type="radio" name="q2" value="4"> 極其</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <p>3 與你的正常皮膚相比，疤痕凸起或凹陷的程度？</p>
+        <div class="options-row">
+          <label><input type="radio" name="q3" value="0"> 沒有</label>
+          <label><input type="radio" name="q3" value="1"> 有點</label>
+          <label><input type="radio" name="q3" value="2"> 一般</label>
+          <label><input type="radio" name="q3" value="3"> 非常</label>
+          <label><input type="radio" name="q3" value="4"> 極其</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <p>4 與你的正常皮膚相比，疤痕的感覺有多硬？</p>
+        <div class="options-row">
+          <label><input type="radio" name="q4" value="0"> 沒有</label>
+          <label><input type="radio" name="q4" value="1"> 有點</label>
+          <label><input type="radio" name="q4" value="2"> 一般</label>
+          <label><input type="radio" name="q4" value="3"> 非常</label>
+          <label><input type="radio" name="q4" value="4"> 極其</label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <p>5 與你的正常皮膚相比，疤痕表面不規則的程度？</p>
+        <div class="options-row">
+          <label><input type="radio" name="q5" value="0"> 沒有</label>
+          <label><input type="radio" name="q5" value="1"> 有點</label>
+          <label><input type="radio" name="q5" value="2"> 一般</label>
+          <label><input type="radio" name="q5" value="3"> 非常</label>
+          <label><input type="radio" name="q5" value="4"> 極其</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>過去一週疤痕相關症狀</legend>
+
+      <!-- Questions 6–16 -->
+      <script>
+        const symptomQuestions = [
+          "6 你的疤痕對觸摸敏感嗎？",
+          "7 你的疤痕對觸摸麻木嗎？",
+          "8 你的疤痕痛嗎？",
+          "9 你的疤痕是否有刺痛感？",
+          "10 你的疤痕是否有燒灼感？",
+          "11 你的疤痕是否有瘙癢感？",
+          "12 你的疤痕是否有針刺痛的感覺？",
+          "13 你的疤痕在靜止時有緊繃的感覺嗎？",
+          "14 你的疤痕會因活動而感到緊繃嗎？",
+          "15 你的疤痕是否很脆弱，容易導致皮膚破損？",
+          "16 你是否需要保濕來避免疤痕乾燥？"
+        ];
+      </script>
+
+      <div id="symptomContainer"></div>
+
+      <script>
+        const container = document.getElementById("symptomContainer");
+        symptomQuestions.forEach((text, index) => {
+          const qNum = index + 6;
+          container.innerHTML += `
+            <div class="question-block">
+              <p>${text}</p>
+              <div class="options-row">
+                <label><input type="radio" name="q${qNum}" value="0"> 沒有</label>
+                <label><input type="radio" name="q${qNum}" value="1"> 有點</label>
+                <label><input type="radio" name="q${qNum}" value="2"> 一般</label>
+                <label><input type="radio" name="q${qNum}" value="3"> 非常</label>
+                <label><input type="radio" name="q${qNum}" value="4"> 極其</label>
+              </div>
+            </div>
+          `;
+        });
+      </script>
+    </fieldset>
+
+    <button type="button" onclick="calculateScore()">計算分數</button>
+    <button type="reset">重設表格</button>
+
+  </form>
+
+  <script>
+    function calculateScore() {
+      let total = 0;
+      let details = "POSAS 個別題目分數：\n\n";
+
+      for (let i = 0; i <= 16; i++) {
+        const q = document.querySelector(`input[name="q${i}"]:checked`);
+        const score = q ? Number(q.value) : null;
+
+        details += `Q${i}: ${score === null ? "未填寫" : score}\n`;
+
+        if (score !== null) total += score;
+      }
+
+      details += `\n總分：${total}`;
+
+      alert(details);
+    }
+  </script>
+
+</body>
+</html>
